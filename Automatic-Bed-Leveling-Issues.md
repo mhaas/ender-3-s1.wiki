@@ -51,7 +51,9 @@ Instead of using the CRTouch probe to generate the mesh, it is possible to gener
   * Note that the link above points to the Marlin UBL implementation; other implementations may differ
 * Editing a previously probed mesh
 
-This document is mainly concerned with making **Automatic** Bed Leveling work; i.e. using the CRTouch probe.
+This document is concerned with making **Automatic** Bed Leveling work; i.e. using the CRTouch probe.
+
+TODO: relationship with Z offset.
 
 ### Different ABL implementations
 
@@ -74,9 +76,59 @@ In particular, the data collected here is intended as input for the experts to u
 
 ### Mechanical
 
+#### General mechanical issues
+
+Loose wheels, etc
+
 #### Bent Y axis
 
+The Y axis comes bent from the factory on many printers. This is due to overtightening of the four bolts that fix the Y axis extrusion to the chassis during factory assembly.
+
+##### How to check
+
+First approach:
+
+1. Turn off printer
+2. Ensure Y axis wheels are tightened correctly
+3. Ensure your wheels do not have any flat spots
+4. TODO: loosen an retighten screws?
+3. Gently roll the bed from front and back multiple times with your hand
+4. Feel for any bumps or sticky points when moving the bed
+
+Second approach:
+
+1. Remove Y axis extrusion Y
+1.1 Remove bed from from Y axis extrusion
+1.2 Remove 6 screws holding the Y axis extrusion
+1.3. Remove Y axis stepper motor
+2. Put Y axis on flat surface and check if it is level
+3.1. Put a strong light behind the extrusion and check if a bright spot appears where the extrusion meets the flat surface
+4. Check the grooves for the wheels
+4.1 Feel with your fingers (or measure with a set of calipers) if the grooves where the wheels are riding have no bumps
+
+##### How to fix
+
+If your Y axis is bent or damaged, you have the following options.
+
+###### Replace the Y axis
+
+1. Get a new Y axis
+1.1 Creality currently does not sell these (as of 2022-11)
+1.1 However, Creality support will send you a new extrusion (warranty)
+
+###### Use a Y=0 offset probe mount
+
+See below.
+
 #### Bent X axis
+
+If your X axis is warped in itself, the probe will have a different Z offset as the probe moves along the X axis.
+
+@MauroGil66 has created this diagram to illustrate the problem:
+
+
+<img width="444" alt="MauroGil66's illustration of the effects of a warped X axis" src="https://user-images.githubusercontent.com/32619520/90580766-0863da00-e1a0-11ea-9a2c-b92dd0fbbf06.png">
+
 
 #### Warped / Kinked Bed
 
