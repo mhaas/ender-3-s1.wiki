@@ -7,21 +7,82 @@ Ender 3 S1 users frequently encounter the following issues when using the Automa
   * Or the mesh is not correctly applied
 * The Z offset changes randomly from print to print
   * One print will come out perfect, the next print will have the nozzle too close to the bed
+* TODO
 
 ## Definitions
 
 The Automatic Bed Leveling (ABL) on the S1 works as follows:
 
-1) The printer moves the CRTouch across the print bed in pre-defined points (4x4 (?) on the stock firmware)
-2) In each point, the probe is deployed and the distance to the bed is measured
+1) The printer moves the CRTouch probe across the print bed to pre-defined points (4x4 (?) on the stock firmware)
+2) At each point, the probe is deployed and the distance to the bed is measured
 3) The result of this process is a mesh: like a topology map, this describes the valleys and bumps on your printer's bed.
+4) The printer applies this mesh during the first layers by moving the Z axis (and thus the nozzle) closer to the bed or away from the bed
 
+This is an example of a 5x5 mesh:
 
+```
+-0.09	-0.09	-0.07	0.02	0.05
+0.10	0.05	0.00	0.04	0.04
+0.04	0.03	-0.03	0.04	0.06
+-0.02	-0.06	-0.11	-0.04	-0.02
+-0.02	-0.09	-0.18	-0.13	-0.14
+```
 
+When [visualized|http://lokspace.eu/3d-printer-auto-bed-leveling-mesh-visualizer/], the mesh looks like this:
+
+<img width="666" alt="Screenshot 2022-11-21 at 08 01 06" src="https://user-images.githubusercontent.com/260872/202985554-ab62f3b0-5205-43ba-8dcb-65d44848363c.png">
+
+A different visualization of the same mesh:
+
+<img width="444" alt="Screenshot 2022-11-21 at 08 06 54" src="https://user-images.githubusercontent.com/260872/202986545-4c63099a-4dc3-4607-baef-0918f5071d89.png">
+
+The matrix only consists of specific points. To determine how to adjust the Z axis movements between points, the printer firmware is applying an interpolation algorithm. This is a simple linear interpolation: half-way between offsets 0.1 and 0.2, the printer will apply a 0.15 offset. [Details of the UBL implementations](https://marlinfw.org/docs/features/unified_bed_leveling.html#bilinear-computation)
+
+Once a mesh for your particular bed exists, you need to ensure that the mesh is applied. Use the [`M420 S1`](https://marlinfw.org/docs/gcode/M420.html) gcode to enable the compensation.
+
+To sum up this section, Automatic Bed Leveling is a two-step process:
+
+1. Generate the mesh by running the bed probing
+2. Enable Z axis compensation based on the mesh for your prints
+
+Instead of using the CRTouch probe to generate the mesh, it is possible to generate the mesh manually:
+
+* Generating the mesh [from scratch](https://marlinfw.org/docs/features/unified_bed_leveling.html#ubl-without-a-z-probe) without the CRTouch probe
+  * Note that the link above points to the Marlin UBL implementation; other implementations may differ
+* Editing a previously probed mesh
+
+This document is mainly concerned with making **Automatic** Bed Leveling work; i.e. using the CRTouch probe.
+
+### Different ABL implementations
+
+Depending on your firmware, different ABL implementations are used.
+
+* Creality stock uses TODO
+* MRiscoC uses TODO by default
+* MRiscoC UBL variants use [Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
+
+### Relationship to Bed Tramming
 
 ## Scope of the document
 
+1. Document the various issues observed with ABL on the Ender 3 S1 and its variants
+2. Document (possible) solutions
+
+In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
+
 ## Root Causes and Possible Fixes
+
+### Mechanical
+
+#### Bent Y axis
+
+#### Bent X axis
+
+#### Warped / Kinked Bed
+
+#### Probe not reaching the entire bed
+
+### Software & Configuration
 
 ## Case Studies
 
@@ -32,6 +93,7 @@ The Automatic Bed Leveling (ABL) on the S1 works as follows:
 ### Kinofaya
 
 ### Zilf
+
 
 
 
