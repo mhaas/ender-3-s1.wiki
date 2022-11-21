@@ -25,7 +25,7 @@ This wiki is borne out of discussions on the awesome [Ender 3 discord server](ht
 
 ## ABL Refresher
 
-First things first: ABL is not a replacement for bed tramming! Your printer has four wheels on its print bed.
+First things first: ABL is not a replacement for bed tramming! Your printer has four wheels on its print bed. Use the wheels to make sure the print bed is as level as possible before performing using ABL. While ABL can compensate for some tilting of your print bed, there is no reason to make it work harder than necessary. While you do the bed tramming using the four wheels, steer clear of any bed tramming wizards using the CRTouch probe. After all, you are here because you may be having problems with the CRTouch probe.
 
 The Automatic Bed Leveling (ABL) on the S1 works as follows:
 
