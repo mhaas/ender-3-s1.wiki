@@ -85,6 +85,24 @@ Loose wheels, etc
 
 #### Z axis not level
 
+#### Probe Not Working
+
+If your probe is broken and does not give repeatable results, the resulting mesh will not be useful.
+
+##### How to Check
+
+* Use the Marlin Probe Repeatability test ([M48](https://marlinfw.org/docs/gcode/M048.html)) or invoke the test from your printer's LCD (on MRiscoC firmware)
+* For the CRTouch, the results should be better than TODO
+
+##### How to fix
+
+* Check mechanics of your printer
+* Check that CRTouch probe is mounted correctly and that the screws are not tight
+* CRTouch uses an optical sensor: try turning off light sources around the printer and see if results improve
+* Some reports on the net (not necessarily for the S1) indicate that using wires with better shielding (e.g. CAT5) has improved results
+* Replace the sensor - possibly under warranty
+
+
 #### Bent Y axis
 
 The Y axis comes bent from the factory on many printers. This is due to overtightening of the four bolts that fix the Y axis extrusion to the chassis during factory assembly.
