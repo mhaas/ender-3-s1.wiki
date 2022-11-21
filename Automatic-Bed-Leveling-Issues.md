@@ -28,13 +28,13 @@ This is an example of a 5x5 mesh:
 -0.02	-0.09	-0.18	-0.13	-0.14
 ```
 
-When [visualized|http://lokspace.eu/3d-printer-auto-bed-leveling-mesh-visualizer/], the mesh looks like this:
+When [visualized](http://lokspace.eu/3d-printer-auto-bed-leveling-mesh-visualizer/), the mesh looks like this:
 
-<img width="666" alt="Screenshot 2022-11-21 at 08 01 06" src="https://user-images.githubusercontent.com/260872/202985554-ab62f3b0-5205-43ba-8dcb-65d44848363c.png">
+<img width="444" alt="Screenshot 2022-11-21 at 08 01 06" src="https://user-images.githubusercontent.com/260872/202985554-ab62f3b0-5205-43ba-8dcb-65d44848363c.png">
 
 A different visualization of the same mesh:
 
-<img width="444" alt="Screenshot 2022-11-21 at 08 06 54" src="https://user-images.githubusercontent.com/260872/202986545-4c63099a-4dc3-4607-baef-0918f5071d89.png">
+<img width="333" alt="Screenshot 2022-11-21 at 08 06 54" src="https://user-images.githubusercontent.com/260872/202986545-4c63099a-4dc3-4607-baef-0918f5071d89.png">
 
 The matrix only consists of specific points. To determine how to adjust the Z axis movements between points, the printer firmware is applying an interpolation algorithm. This is a simple linear interpolation: half-way between offsets 0.1 and 0.2, the printer will apply a 0.15 offset. [Details of the UBL implementations](https://marlinfw.org/docs/features/unified_bed_leveling.html#bilinear-computation)
 
@@ -68,7 +68,8 @@ Depending on your firmware, different ABL implementations are used.
 ## Scope of the document
 
 1. Document the various issues observed with ABL on the Ender 3 S1 and its variants
-2. Document (possible) solutions
+2. Document (possible) solutions that may help inexperienced and experienced users alike
+3. Collect data to understand patterns and root causes
 
 In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
 
@@ -78,7 +79,11 @@ In particular, the data collected here is intended as input for the experts to u
 
 #### General mechanical issues
 
+If your printer is out of true
+
 Loose wheels, etc
+
+#### Z axis not level
 
 #### Bent Y axis
 
@@ -147,12 +152,67 @@ TODO!
 2.1.4 TODO: this fix is not verified.
 3. Use a Y=0 offset probe mount (see below)
  
-
 #### Warped / Kinked Bed
+
+Your bed may be out of true so much that the ABL cannot compensate for it.
+
+##### How to check
+
+* TODO
+
+##### How to fix
+
+* Shimming
+* Get replacement bed
+* Increase mesh density
+* TODO
 
 #### Probe not reaching the entire bed
 
+The CRTouch probe is offset from the nozzle. While the nozzle can reach the entire bed, the probe cannot!
+
+TODO: find out default mesh inset
+
+##### How to check
+
+* Are your first layer problems located in an area of the bed where the probe does not reach?
+* TODO: document the mesh inset and describe where this problem could be expected
+
+##### How to fix
+
+The general approach to fixing is to increase the size of the mesh. This involves the following:
+
+* Telling the printer how far it can move the X/Y axis without hitting something
+* Adjusting the bed size to the maximum (TODO: required)
+* Adjusting the mesh inset to the maximum
+
+X axis:
+
+* The X axis can move sufficiently far to the right to ensure good probe coverage on the right side of the bed
+* This needs to be enabled:
+   - Setting the maximum X axis movement to XXX (TODO - 245 for mhaas)
+   - Setting the maximum bed size to 235 (Valdus - is it necessary?)
+   - Adjust the mesh inset size (requires MRiscoC firmware or similar)
+
+Y Axis:
+
+* The probe cannot reach the back portion of the bed:
+  * The probe sits in front of the nozzle
+  * The bed cannot move back far enough to get the probe to the edge of the bed
+  * To address this:
+    * Get a Y=0 offset probe mount
+    * Subsequently adjusting the mesh inset (requires MRiscoC firmware or similar)
+
+* The probe cannot reach the front portion of the bed:
+  * TODO: is this an issue with the stock mount? Is this an issue with Y=0 offset mount?
+  * If this is an issue: can be addressed by:
+    * Adjusting bed size and/or max Y axis reach
+    * Subsequently adjusting the mesh inset
+
 ### Software & Configuration
+
+
+
 
 ## Case Studies
 
