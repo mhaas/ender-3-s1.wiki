@@ -17,7 +17,7 @@ Our goal with this wiki:
 
 In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
 
-Issues that are not relevant here:
+Issues that are **not** relevant here:
 
 * Your ABL probing process does not start or it stops in the middle
 
@@ -79,7 +79,6 @@ Instead of using the CRTouch probe to generate the mesh, it is possible to gener
 
 This document is concerned with making **Automatic** Bed Leveling work; i.e. using the CRTouch probe.
 
-
 ### Different ABL implementations
 
 Depending on your firmware, different ABL implementations are used.
@@ -95,19 +94,34 @@ Depending on your firmware, different ABL implementations are used.
 
 The causes and fixes for my "I ran the ABL and my first layer does not stick" on the S1 are manifold. Some are mechanical while others may be found in software.
 
+You can work through the following list and see if any of the issues applies to you. If a fix works to you, please let us know on the discord or add a comment here.
+
 ### Mechanical
 
 #### General mechanical issues
 
-If your printer is out of true
+If your printer is out of true or you have loose wheels, you need to fix this first.
 
-Loose wheels, etc
+This video is a good start:
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/I1mdQ8kd_LY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 #### Print bed not clean
 
 Clean your printer's bed.
 
 #### Z axis not level
+
+Your Z axis has two steppers which are connected to a single driver. It is possible that one of the steppers, or rather one of the Z axis lead screws, is offset compared to the other. While this issue should be compensated by the ABL, it is a reasonable thing to check.
+
+##### How to Check
+
+* Measure distance between the X axis extrusion and the base of the printer
+* Possible indication: If your bed mesh shows that left/right side of the bed is higher than the other
+
+###### How to Fix
+
+* TODO: Insert Video
 
 #### Probe Not Working
 
@@ -126,7 +140,6 @@ If your probe is broken and does not give repeatable results, the resulting mesh
 * Some reports on the net (not necessarily for the S1) indicate that using wires with better shielding (e.g. CAT5) has improved results
 * Replace the sensor - possibly under warranty
 
-
 #### Bent Y axis
 
 The Y axis comes bent from the factory on many printers. This is due to overtightening of the four bolts that fix the Y axis extrusion to the chassis during factory assembly.
@@ -141,6 +154,8 @@ First approach:
 4. TODO: loosen an retighten screws?
 3. Gently roll the bed from front and back multiple times with your hand
 4. Feel for any bumps or sticky points when moving the bed
+
+TODO: There was a good reddit comment explaining the approach. Add link.
 
 Second approach:
 
@@ -250,6 +265,22 @@ Y Axis:
   * If this is an issue: can be addressed by:
     * Adjusting bed size and/or max Y axis reach
     * Subsequently adjusting the mesh inset
+
+#### Y=0 offset probe mount
+
+Moving your CRTouch probe in line with the nozzle helps with a few things:
+
+* Reduce impact of bent Y rail or warped X axis on the resulting mesh
+* Increase mesh size to cover more of the bed with the mesh.
+
+To implement this fix, do the following:
+
+* Print a Y=0 offset probe mount
+  * [This model](https://www.printables.com/model/259877-ender-s1-sprite-extruder-cr-touch-mount) is a good start
+  * Printing in PLA is OK for testing it. For long-term reliability, use a filament with better temperature stability, like PETG or ABS
+* Mount it on your printer
+* Determine the new relationship between probe and nozzle. This is called the XZ offset.
+
 
 ### Software & Configuration
 
