@@ -134,7 +134,7 @@ If your probe is broken and does not give repeatable results, the resulting mesh
 * Use the Marlin Probe Repeatability test ([M48](https://marlinfw.org/docs/gcode/M048.html)) or invoke the test from your printer's LCD (on MRiscoC firmware)
 * For the CRTouch, the results should be better than TODO
 
-##### How to fix
+##### How to Fix
 
 * Check mechanics of your printer
 * Check that CRTouch probe is mounted correctly and that the screws are not tight
@@ -153,7 +153,7 @@ First approach:
 1. Turn off printer
 2. Ensure Y axis wheels are tightened correctly
 3. Ensure your wheels do not have any flat spots
-4. TODO: loosen an retighten screws?
+4. TODO: loosen and retighten screws?
 3. Gently roll the bed from front and back multiple times with your hand
 4. Feel for any bumps or sticky points when moving the bed
 
@@ -197,7 +197,6 @@ If your X axis is warped in itself, the probe will have a different Z offset as 
 TODO!
 
 * If you see a systematic pattern that the right or left side of the bed is higher/lower than the other?
-
 
 ##### How to fix
 
@@ -366,5 +365,8 @@ To move forward with this hypothesis: can we compile the F4 firmware with a soft
 
 ### Problem reports around the web
 
+#### To Investigate
+
+* https://www.youtube.com/watch?v=vwIFw3IJ3cU
 
 
