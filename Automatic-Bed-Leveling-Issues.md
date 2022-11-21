@@ -19,7 +19,7 @@ In particular, the data collected here is intended as input for the experts to u
 
 Issues that are not relevant here:
 
-* Your ABL probing process does not start or stops in the middle
+* Your ABL probing process does not start or it stops in the middle
 
 ## Contributing
 
@@ -84,19 +84,16 @@ This document is concerned with making **Automatic** Bed Leveling work; i.e. usi
 
 Depending on your firmware, different ABL implementations are used.
 
-* Creality stock uses Bilinear Leveling ([source](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1523))
+* Both Creality stock ([source](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1523)) and MRiscoC ([source](https://github.com/mriscoc/Ender3V2S1/blob/1c733afd3d533959f6822341fadfc77dc88a9e72/configurations/Ender3S1-F1/Configuration.h#L1877)) use Bilinear Leveling 
  * [Marlin documentation](https://marlinfw.org/docs/features/auto_bed_leveling.html)
  * [G29 gcode documentation](https://marlinfw.org/docs/gcode/G029-abl-bilinear.html)
-* MRiscoC uses TODO by default
-* MRiscoC UBL variants use [Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
-
-### Relationship to Bed Tramming
-
-## Scope of the document
-
-
+* MRiscoC UBL variants use UBL 
+ * [Marlin documentation for Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
+ * [G29 UBL gcode documentation](https://marlinfw.org/docs/gcode/G029-ubl.html)
 
 ## Root Causes and Possible Fixes
+
+The causes and fixes for my "I ran the ABL and my first layer does not stick" on the S1 are manifold. Some are mechanical while others may be found in software.
 
 ### Mechanical
 
@@ -105,6 +102,10 @@ Depending on your firmware, different ABL implementations are used.
 If your printer is out of true
 
 Loose wheels, etc
+
+#### Print bed not clean
+
+Clean your printer's bed.
 
 #### Z axis not level
 
