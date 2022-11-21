@@ -104,7 +104,9 @@ If your printer is out of true or you have loose wheels, you need to fix this fi
 
 This video is a good start:
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/I1mdQ8kd_LY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=I1mdQ8kd_LY&t=86s
+" target="_blank"><img src="http://img.youtube.com/vi/I1mdQ8kd_LY/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
 #### Print bed not clean
 
@@ -180,7 +182,7 @@ If your Y axis is bent or damaged, you have the following options.
 
 ###### Use a Y=0 offset probe mount
 
-See below.
+See [below](#y0-offset-probe-mount).
 
 #### Bent X axis
 
@@ -207,7 +209,7 @@ TODO!
 2.1.2 Once enabled, the Marlin [M423 gcode|https://marlinfw.org/docs/gcode/M423.html] or the LCD can be used to adjust the compensation
 2.1.3 See [feature PR](https://github.com/MarlinFirmware/Marlin/pull/23238) and [feature request](https://github.com/MarlinFirmware/Marlin/issues/22791) for additional information
 2.1.4 TODO: this fix is not verified.
-3. Use a Y=0 offset probe mount (see below)
+3. Use a Y=0 offset probe mount (see [below](#y0-offset-probe-mount))
  
 #### Warped / Kinked Bed
 
@@ -257,7 +259,7 @@ Y Axis:
   * The probe sits in front of the nozzle
   * The bed cannot move back far enough to get the probe to the edge of the bed
   * To address this:
-    * Get a Y=0 offset probe mount
+    * Get a Y=0 offset probe mount (see [below](#y0-offset-probe-mount))
     * Subsequently adjusting the mesh inset (requires MRiscoC firmware or similar)
 
 * The probe cannot reach the front portion of the bed:
@@ -276,13 +278,21 @@ Moving your CRTouch probe in line with the nozzle helps with a few things:
 To implement this fix, do the following:
 
 * Print a Y=0 offset probe mount
-  * [This model](https://www.printables.com/model/259877-ender-s1-sprite-extruder-cr-touch-mount) is a good start
-  * Printing in PLA is OK for testing it. For long-term reliability, use a filament with better temperature stability, like PETG or ABS
+    * [This model](https://www.printables.com/model/259877-ender-s1-sprite-extruder-cr-touch-mount) is a good start
+    * Printing in PLA is OK for testing. For long-term reliability, use a filament with better temperature stability, like PETG or ABS
 * Mount it on your printer
-* Determine the new relationship between probe and nozzle. This is called the XZ offset.
+* Determine the new relationship between probe and nozzle. This is called the XZ offset: how far away from your nozzle is the probe now? Ideally, the Y offset is now 0 or close to 0, but the X offset is still there.
+    * See [this video](https://www.youtube.com/watch?v=ShRRTlQGemU) to determine your X and Y offsets
+* Apply your X and Y offsets to your firmware.
+    * In the MRiscoC firmware, you can use the LCD or the [M851 gcode](https://marlinfw.org/docs/gcode/M851.html)
+* Run ABL again to create a new mesh
+* Make sure to readjust your Z offset as well
 
+NB: With the new mount linked above, my (mhaas) Y offset is not 0, but rather 1.2mm.
 
 ### Software & Configuration
+
+
 
 
 
