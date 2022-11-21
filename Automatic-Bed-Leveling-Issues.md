@@ -17,19 +17,29 @@ Our goal with this wiki:
 
 In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
 
+Issues that are not relevant here:
+
+* Your ABL probing process does not start or stops in the middle
+
 ## Contributing
 
 Everyone is welcome to contribute their findings, thoughts and experiments to this wiki! All you need is an account on Github.com
 
 This wiki is borne out of discussions on the awesome [Ender 3 discord server](https://discordservers.com/server/475582419861504011). We're happy to see you join us there.
 
-## ABL Refresher
+# ABL Refresher
 
-First things first: ABL is not a replacement for bed tramming! Your printer has four wheels on its print bed. Use the wheels to make sure the print bed is as level as possible before performing using ABL. While ABL can compensate for some tilting of your print bed, there is no reason to make it work harder than necessary. While you do the bed tramming using the four wheels, steer clear of any bed tramming wizards using the CRTouch probe. After all, you are here because you may be having problems with the CRTouch probe.
+First things first: ABL is not a replacement for bed tramming!
+
+Your printer has four wheels on its print bed. Use the wheels to make sure the print bed is as level as possible before performing using ABL. While ABL can compensate for some tilting of your print bed, there is no reason to make it work harder than necessary. The real strength of the ABL is in compensating for unevenness of your print bed.
+
+While you do the bed tramming using the four wheels, steer clear of any bed tramming wizards using the CRTouch probe. After all, you are here because you may be having problems with the CRTouch probe. Just do it manually.
+
+After you have trammed the bed, you need to tweak the Z offset. The Z offset is the difference in distance between your CRTouch probe hitting the bed and your nozzle hitting the bed. Your printer is using the CRTouch probe as a Z axis endstop: Z=0 is the position where the CRTouch probe touches the bed. Your nozzle needs to go just a little bit lower; that's the Z offset.
 
 The Automatic Bed Leveling (ABL) on the S1 works as follows:
 
-1) The printer moves the CRTouch probe across the print bed to pre-defined points (4x4 (?) on the stock firmware)
+1) The printer moves the CRTouch probe across the print bed to pre-defined points (4x4 on the stock firmware)
 2) At each point, the probe is deployed and the distance to the bed is measured
 3) The result of this process is a mesh: like a topology map, this describes the valleys and bumps on your printer's bed.
 4) The printer applies this mesh during the first layers by moving the Z axis (and thus the nozzle) closer to the bed or away from the bed
@@ -69,13 +79,14 @@ Instead of using the CRTouch probe to generate the mesh, it is possible to gener
 
 This document is concerned with making **Automatic** Bed Leveling work; i.e. using the CRTouch probe.
 
-TODO: relationship with Z offset.
 
 ### Different ABL implementations
 
 Depending on your firmware, different ABL implementations are used.
 
-* Creality stock uses TODO
+* Creality stock uses Bilinear Leveling ([source](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1523))
+ * [Marlin documentation](https://marlinfw.org/docs/features/auto_bed_leveling.html)
+ * [G29 gcode documentation](https://marlinfw.org/docs/gcode/G029-abl-bilinear.html)
 * MRiscoC uses TODO by default
 * MRiscoC UBL variants use [Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
 
