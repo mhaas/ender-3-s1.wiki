@@ -1,15 +1,31 @@
-# Problem Description
+# Introduction
 
-Ender 3 S1 users frequently encounter the following issues when using the Automatic Bed Leveling capabilities of their printer:
+Ender 3 S1 users frequently find that their first layer does not stick properly to their bed, despite their best efforts tramming the bed and invoking the Automatic Bed Leveling (ABL) capabilities of their S1.
 
-* Prints do not stick in the front or back of the bed:
-  * The mesh is incorrect
-  * Or the mesh is not correctly applied
-* The Z offset changes randomly from print to print
-  * One print will come out perfect, the next print will have the nozzle too close to the bed
-* TODO
+A quick search of the web then leads them to find many fellow S1 users with the same problem: the ABL does not work!
 
-## Definitions
+This wiki page aims to collect as much information as possible on the following issues:
+
+1. Your first layer does not seem to stick to the print bed, in particular in the front or in the back of the bed
+2. The Z offset changes randomly from print to print. One print will come out perfect, the next print will have the nozzle too close to the bed.
+
+Our goal with this wiki:
+
+1. Document the various issues observed with ABL on the Ender 3 S1 and its variants
+2. Document (possible) solutions that may help inexperienced and experienced users alike
+3. Collect data to understand patterns and root causes
+
+In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
+
+## Contributing
+
+Everyone is welcome to contribute their findings, thoughts and experiments to this wiki! All you need is an account on Github.com
+
+This wiki is borne out of discussions on the awesome [Ender 3 discord server](https://discordservers.com/server/475582419861504011). We're happy to see you join us there.
+
+## ABL Refresher
+
+First things first: ABL is not a replacement for bed tramming! Your printer has four wheels on its print bed.
 
 The Automatic Bed Leveling (ABL) on the S1 works as follows:
 
@@ -67,11 +83,7 @@ Depending on your firmware, different ABL implementations are used.
 
 ## Scope of the document
 
-1. Document the various issues observed with ABL on the Ender 3 S1 and its variants
-2. Document (possible) solutions that may help inexperienced and experienced users alike
-3. Collect data to understand patterns and root causes
 
-In particular, the data collected here is intended as input for the experts to understand the problem and come up with a fix.
 
 ## Root Causes and Possible Fixes
 
