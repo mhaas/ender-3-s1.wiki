@@ -84,11 +84,11 @@ This document is concerned with making **Automatic** Bed Leveling work; i.e. usi
 Depending on your firmware, different ABL implementations are used.
 
 * Both Creality stock ([source](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1523)) and MRiscoC ([source](https://github.com/mriscoc/Ender3V2S1/blob/1c733afd3d533959f6822341fadfc77dc88a9e72/configurations/Ender3S1-F1/Configuration.h#L1877)) use Bilinear Leveling 
- * [Marlin documentation](https://marlinfw.org/docs/features/auto_bed_leveling.html)
- * [G29 gcode documentation](https://marlinfw.org/docs/gcode/G029-abl-bilinear.html)
+   * [Marlin documentation](https://marlinfw.org/docs/features/auto_bed_leveling.html)
+   * [G29 gcode documentation](https://marlinfw.org/docs/gcode/G029-abl-bilinear.html)
 * MRiscoC UBL variants use UBL 
- * [Marlin documentation for Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
- * [G29 UBL gcode documentation](https://marlinfw.org/docs/gcode/G029-ubl.html)
+   * [Marlin documentation for Unified Bed Leveling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
+   * [G29 UBL gcode documentation](https://marlinfw.org/docs/gcode/G029-ubl.html)
 
 ## Root Causes and Possible Fixes
 
@@ -292,22 +292,79 @@ NB: With the new mount linked above, my (mhaas) Y offset is not 0, but rather 1.
 
 ### Software & Configuration
 
+Even with all the mechanical points addressed, ABL may still fail to provide a solid first layer.
 
+There is some evidence that some instances of the ABL issue are indeed caused by software.
 
+First, some users find that using the Klipper firmware solves their ABL problems completely. Note that this is not the case for all users.
 
+Second, some software settings have a marked impact on the mesh: different settings produce different meshes! 
 
+##### Relevant Software Settings
+
+The Marlin firmware offers several settings related to the CRTouch probe:
+
+* Highspeed (HS) Mode
+* Multiple Probing (MP)
+* Probe Feed Speed
+
+Additionally, there are reports that setting the Z offset to 0 produces completely different meshes than having a non-0 Z offset. See [issue #195 in the MRiscoC firmware repository](https://github.com/mriscoc/Ender3V2S1/issues/195). The main finding in issue #195 is that disabling MULTIPLE_PROBING will produce a correct mesh regardless of the value of the Z offset.
+
+I (mhaas) did several experiments on different combinations of Z offset, HS mode and muliple probing and I can confirm that multiple probing has the biggest impact on the resulting mesh out of these.
+
+Consider the following diagram (Z offset=0, HS mode on, Multiple Probing on and off):
+ 
+<img width="833" alt="Screenshot 2022-11-21 at 21 50 24" src="https://user-images.githubusercontent.com/260872/203156164-87efd193-2a39-4dc9-be12-fcdece266a51.png">
+
+I ran experiments with different settings and then compared the meshes to understand which setting has the biggest impact. You can see the full set of experiments [here](https://github.com/mhaas/s1-ubl-debug/blob/main/mesh.ipynb). Beyond MP, varying the Z offset and MP will also have an impact.
+
+I have not yet concluded my analyis of the existing data and execution of additional experiments. However, one question emerges: why would Multiple Probing lead to vastly different meshes if the CRTouch probe passes the M48 Probe Repeatability Test?
+
+The math to process the multiple probes is a very simple averaging operation implemented in a few lines of code. Where does it go wrong? Sadly, this code is closed source in MRiscoC's firmware.
+
+To move forward with this investigation:
+
+* Run stock Marlin and enable verbose mode and perhaps add additional debug prints to get further insights into the computation happening here.
+
+TODO: further describe what HS mode does.
+
+##### F1 vs F4 CPUs
+
+Earlier S1 models shipped with a STM32 F1 MCU (TODO: add full name). These models seem to be mostly unaffected by ABL issues.
+
+Newer S1 models are now shipping with a STM32 F4 MCU. These models seem to be more prone to ABL issues. But do note that not all F4 boards are affected!
+
+###### The FPU hypothesis
+
+One salient difference between F1 and F4 MCUs is the presence of a FPU in the F4. A bug in the FPU might explain the problems; see also the early Pentium CPUs which were affected by an FPU bug.
+
+To move forward with this hypothesis: can we compile the F4 firmware with a soft FPU implementation?
 
 ## Case Studies
 
 ### mhaas
 
+* Refurbished S1 with the F4 board
+* ABL mostly works OK with the following settings:
+  * Multiple Probing disabled
+  * HS mode disabled
+  * Probe feed rate set to 240
+  * Z offset set to 0 during probing
+
 ### Valdus
+
+* S1 with F1 board
+* Working perfectly fine
 
 ### Kinofaya
 
 ### Zilf
 
+## Links
 
+### Workarounds
+
+### Problem reports around the web
 
 
 
