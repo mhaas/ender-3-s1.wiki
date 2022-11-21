@@ -124,11 +124,29 @@ See below.
 
 If your X axis is warped in itself, the probe will have a different Z offset as the probe moves along the X axis.
 
-@MauroGil66 has created this diagram to illustrate the problem:
-
+[@MauroGil66](https://github.com/andrivet/ADVi3pp/issues/248#issuecomment-675796791) has created this diagram to illustrate the problem:
 
 <img width="444" alt="MauroGil66's illustration of the effects of a warped X axis" src="https://user-images.githubusercontent.com/32619520/90580766-0863da00-e1a0-11ea-9a2c-b92dd0fbbf06.png">
 
+##### How to check
+
+TODO!
+
+* If you see a systematic pattern that the right or left side of the bed is higher/lower than the other?
+
+
+##### How to fix
+
+1. Straightening the X axis to remove the warp
+1.1 Shimming (TODO: video?)
+2. Apply software compensation via Marlin's M423 gcode
+2.1 Recent Marlin versions add support for X_AXIS_TWIST_COMPENSATION
+2.1.1 This needs to be enabled in your firmware build. Currently [NOT enabled in MRiscoC firmware](https://github.com/mriscoc/Ender3V2S1/blob/2f8c9389b86d8468b386bb5b2f28c00de7526816/configurations/Ender3S1-F1/Configuration_adv.h#L1353).
+2.1.2 Once enabled, the Marlin [M423 gcode|https://marlinfw.org/docs/gcode/M423.html] or the LCD can be used to adjust the compensation
+2.1.3 See [feature PR](https://github.com/MarlinFirmware/Marlin/pull/23238) and [feature request](https://github.com/MarlinFirmware/Marlin/issues/22791) for additional information
+2.1.4 TODO: this fix is not verified.
+3. Use a Y=0 offset probe mount (see below)
+ 
 
 #### Warped / Kinked Bed
 
