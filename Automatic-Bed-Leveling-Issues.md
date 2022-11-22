@@ -378,6 +378,8 @@ With the debug facilities in place, we run the mesh probing several times for di
 
 With higher Z speeds, I expect that the variance between individual probe results will be higher.
 
+TODO: Does the the CRTouch probe in Highspeed mode cause _additional_ travel due to Z_CLEARANCE_BETWEEN_PROBES? Or is the same for HS on/off?
+TODO: Is Z_PROBE_FEEDRATE_FAST only used for Multiple Probing? Or also for Single Probing (as opposed to Z_PROBE_FEEDRATE_SLOW)
 
 ## Case Studies
 
