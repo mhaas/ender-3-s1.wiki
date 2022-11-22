@@ -351,6 +351,34 @@ One salient difference between F1 and F4 MCUs is the presence of a FPU in the F4
 
 To move forward with this hypothesis: can we compile the F4 firmware with a soft FPU implementation?
 
+###### The Z_PROBE_FEEDRATE hypothesis
+
+* Stock Marlin firmware sets Z_PROBE_FEEDRATE_FAST to [4*60](https://github.com/MarlinFirmware/Configurations/blob/503c6df29874ac765dc3aae8ab4f7960b68bdad6/config/examples/Creality/Ender-3%20S1/STM32F1/Configuration.h#L1506) mm/min and the Z DEFAULT_MAX_FEEDRATE to [5mm/s](https://github.com/MarlinFirmware/Configurations/blob/503c6df29874ac765dc3aae8ab4f7960b68bdad6/config/examples/Creality/Ender-3%20S1/STM32F1/Configuration.h#L1182)
+* Stock Creality firmware sets Z_PROBE_FEEDRATE_FAST to [8*60](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1196) and Z DEFAULT_MAX_FEEDRATE to [5mm/s](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L886)
+* MRiscoC firmware sets Z_PROBE_FEEDRATE_FAST to [16*60](https://github.com/mriscoc/Ender3V2S1/blob/1c733afd3d533959f6822341fadfc77dc88a9e72/configurations/Ender3S1-F4/Configuration.h#L1497) and a Z DEFAULT_MAX_FEEDRATE to [20mm/s](https://github.com/mriscoc/Ender3V2S1/blob/1c733afd3d533959f6822341fadfc77dc88a9e72/configurations/Ender3S1-F4/Configuration.h#L1179)
+
+The Z_PROBE_FEEDRATE_SLOW is defined as `Z_PROBE_FEEDRATE_FAST / 2`.
+
+In case of MRiscoC, the Z_PROBE_FEEDRATE_ is much higher than Marlin or Creality.
+
+The idea of the Z_PROBE_FEEDRATE hypothesis is that the high Z speed influences the results of the probe. This effect does not appear when the M48 probe reliability test is used. Different code paths are used here. The mesh probing code calls `Probe::run_z_probe` which internally adjusts the Z axis at Z_PROBE_FEEDRATE_FAST or Z_PROBE_FEEDRATE_SLOW when executing multiple probes:
+
+
+```
+do_blocking_move_to_z(current_position.z + Z_CLEARANCE_BETWEEN_PROBES, z_probe_fast_mm_s);
+```
+
+The M48 code, on the other hand, does not adjust the Z axis and calls the lower-level `Probe::probe_at_point` method.
+
+This would explain why disabling MULTIPLE_PROBING changes the mesh drastically.
+
+To understand the impact of the Z speed, we can get the individual probing results (before averaging) by compiling the firmware with `#define DEBUG_LEVELING_FEATURE` and sending the `M111 32` gcode.
+
+With the debug facilities in place, we run the mesh probing several times for different Z axis speeds (e.g. 60*1m/min, 60*4m/min, 60*16m(min). Grab the serial logs sent by the printer (e.g. by enabling serial logging in Octoprint) for analysis.
+
+With higher Z speeds, I expect that the variance between individual probe results will be higher.
+
+
 ## Case Studies
 
 ### mhaas
@@ -375,7 +403,7 @@ To move forward with this hypothesis: can we compile the F4 firmware with a soft
 
 ### Workarounds
 
-* [FUEL4EP's settings of Cura 4 presets and ABL workarounds|https://github.com/FUEL4EP/Creality_Ender_3_S1_Pro]
+* [FUEL4EP's settings of Cura 4 presets and ABL workarounds](https://github.com/FUEL4EP/Creality_Ender_3_S1_Pro)
     * According to this document, the XY probe offset on the stock firmware is wrong.
     * According to [Creality's sources on Github](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1182), the XY probe offsets should be correct
 
