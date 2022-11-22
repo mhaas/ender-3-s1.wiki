@@ -184,9 +184,9 @@ If your Y axis is bent or damaged, you have the following options.
 
 See [below](#y0-offset-probe-mount).
 
-#### Bent X axis
+#### Twisted X axis
 
-If your X axis is warped in itself, the probe will have a different Z offset as the probe moves along the X axis.
+If your X axis is twisted in itself, the probe will have a different Z offset as the probe moves along the X axis.
 
 [@MauroGil66](https://github.com/andrivet/ADVi3pp/issues/248#issuecomment-675796791) has created this diagram to illustrate the problem:
 
@@ -224,6 +224,18 @@ Your bed may be out of true so much that the ABL cannot compensate for it.
 * Get replacement bed
 * Increase mesh density
 * TODO
+
+#### Warped bed mount
+
+The bed mount itself may be warped. However, this should not cause too much trouble - the ABL should be able to compensate for that given that the error will be constant across the range of motion of the bed.
+
+##### How to Check
+
+TODO 
+
+#### How to Fix
+
+TODO
 
 #### Probe not reaching the entire bed
 
