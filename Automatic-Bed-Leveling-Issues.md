@@ -363,6 +363,10 @@ To move forward with this hypothesis: can we compile the F4 firmware with a soft
 
 ### Workarounds
 
+* [FUEL4EP's settings of Cura 4 presets and ABL workarounds|https://github.com/FUEL4EP/Creality_Ender_3_S1_Pro]
+    * According to this document, the XY probe offset on the stock firmware is wrong.
+    * According to [Creality's sources on Github](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1182), the XY probe offsets should be correct
+
 ### Problem reports around the web
 
 #### To Investigate
