@@ -470,6 +470,15 @@ For each of these setups, do the following:
 1. dump the mesh for further inspection
 2. print a first layer test pattern and take a picture for further inspection
 
+[Stefan Nolte (@Snolte1001)](https://github.com/Snolte1001) has done a great investigation on the EMI topic and shared their findings [in a Facebook posting](https://www.facebook.com/groups/602529180853579/posts/816258542813974/?mibextid=HsNCOg) (minor edits by me):
+
+```
+- X and E stepper switched off (no holding current, free to rotate) -> quiescent signal of the CR-touch clean
+- X stepper switched on -> AC overlay and spikes on probe pin and 5V supply.
+- X and E stepper switched on (holding current) -> much more interference...
+```
+
+They are experiencing these problems with both the stock Creality board and an SKR replacement board.
 
 ## Case Studies
 
