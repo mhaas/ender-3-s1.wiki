@@ -351,7 +351,7 @@ One salient difference between F1 and F4 MCUs is the presence of a FPU in the F4
 
 To move forward with this hypothesis: can we compile the F4 firmware with a soft FPU implementation?
 
-###### The Z_PROBE_FEEDRATE hypothesis
+##### The Z_PROBE_FEEDRATE hypothesis
 
 * Stock Marlin firmware sets Z_PROBE_FEEDRATE_FAST to [4*60](https://github.com/MarlinFirmware/Configurations/blob/503c6df29874ac765dc3aae8ab4f7960b68bdad6/config/examples/Creality/Ender-3%20S1/STM32F1/Configuration.h#L1506) mm/min and the Z DEFAULT_MAX_FEEDRATE to [5mm/s](https://github.com/MarlinFirmware/Configurations/blob/503c6df29874ac765dc3aae8ab4f7960b68bdad6/config/examples/Creality/Ender-3%20S1/STM32F1/Configuration.h#L1182)
 * Stock Creality firmware sets Z_PROBE_FEEDRATE_FAST to [8*60](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L1196) and Z DEFAULT_MAX_FEEDRATE to [5mm/s](https://github.com/CrealityOfficial/Ender-3S1/blob/7ea2f46033db0e9229cbb950e74ce569366dfbef/Marlin/Configuration.h#L886)
@@ -380,6 +380,28 @@ With higher Z speeds, I expect that the variance between individual probe result
 
 TODO: Does the the CRTouch probe in Highspeed mode cause _additional_ travel due to Z_CLEARANCE_BETWEEN_PROBES? Or is the same for HS on/off?
 TODO: Is Z_PROBE_FEEDRATE_FAST only used for Multiple Probing? Or also for Single Probing (as opposed to Z_PROBE_FEEDRATE_SLOW)
+
+Links:
+
+* For the Klipper firmware, [issue #5750](https://github.com/Klipper3d/klipper/issues/5750) states that Z speed has an impact on precision.
+  * Note: this does not mean that Marlin is affected by the same issue.
+
+##### The 5V hypothesis
+
+Issue [#13758 on Marlin](https://github.com/MarlinFirmware/Marlin/issues/13758) reports that insufficient power supply to the probe can also result in a bad mesh being generated.
+
+In this report, mostly the outer area of the bed is affected. In these areas, the M48 probe repeatability test failed.
+
+The cause in this were thin wires which led to a voltage drop when the sensor was consuming 100mA during the probe. Using a separate power supply for the probe [fixed the problem in this case](https://github.com/MarlinFirmware/Marlin/issues/13758#issuecomment-485058293).
+
+You may be affected by this issue if:
+
+* Your M48 test fails in the areas where your first layer does not stick
+
+How to fix:
+
+* Improve wiring
+
 
 ## Case Studies
 
