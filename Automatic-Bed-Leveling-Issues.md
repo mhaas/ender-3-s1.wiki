@@ -480,6 +480,8 @@ For each of these setups, do the following:
 
 They are experiencing these problems with both the stock Creality board and an SKR replacement board.
 
+If disabling the steppers is not enough, we can take inspiration from Stefan's approach and run separate wires. The challenge here is to connect the new wiring to the mainboard. The Z axis switch can be used here; only the Servo pin remains then. Perhaps the [PWM](https://github.com/CrealityOfficial/Ender-3S1/blob/c9efd59a0aca75468191629dfaffffcc701a0922/Marlin/src/pins/stm32f1/pins_CREALITY_S1.h#L231) pin on the expansion interface can be repurposed as [SERVO0_PIN](https://github.com/CrealityOfficial/Ender-3S1/blob/c9efd59a0aca75468191629dfaffffcc701a0922/Marlin/src/pins/stm32f1/pins_CREALITY_S1.h#L65)
+
 ## Case Studies
 
 ### mhaas
