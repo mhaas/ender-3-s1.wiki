@@ -455,9 +455,9 @@ MRiscoC already applies some of [these options](https://github.com/mriscoc/Ender
   #define PROBING_NOZZLE_TEMP 120   // (°C) Only applies to E0 at this time
   #define PROBING_BED_TEMP     50
 #endif
-```
+````
 
-Do note that the stepper motors are still turned in MRiscoC's configuration. The E stepper in particular sits right next to the probe. Also the wiring for the X axis stepper partially runs along the big wiring loom which contains the CRTouch wiring.
+Do note that the stepper motors are still turned on in MRiscoC's configuration. The E stepper in particular sits right next to the probe. Also the wiring for the X axis stepper partially runs along the big wiring loom which contains the CRTouch wiring.
 
 To understand if EMI is the problem, we can do the following experiment:
 
