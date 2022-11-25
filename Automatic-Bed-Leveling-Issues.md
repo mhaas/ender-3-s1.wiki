@@ -402,6 +402,74 @@ How to fix:
 
 * Improve wiring
 
+##### The EMI hypothesis
+
+[Electromagnetic interference](https://en.wikipedia.org/wiki/Electromagnetic_interference) may cause the probe to return inaccurate results.
+
+Given that the CRTouch generally works fine on the Ender 3 V2 and can be problematic on the S1, the question arises: what are the relevant differences between the V2 and S1? One of the biggest differences is the extruder, which is a completely different design. In particular, the wiring is different: a single ribbon cable is used to transfer both power (including noisy stepper input!) and signal.
+
+The Marlin firmware recognizes the EMI problem and provides options to turn off heaters, fans and steppers during the probe. These settings are intended to decrease EMI and increase probe stability ([code taken from stock Marlin](https://github.com/MarlinFirmware/Configurations/blob/503c6df29874ac765dc3aae8ab4f7960b68bdad6/config/examples/Creality/Ender-3%20S1/STM32F4/Configuration.h#L1593)):
+
+````cpp
+/**
+ * Enable one or more of the following if probing seems unreliable.
+ * Heaters and/or fans can be disabled during probing to minimize electrical
+ * noise. A delay can also be added to allow noise and vibration to settle.
+ * These options are most useful for the BLTouch probe, but may also improve
+ * readings with inductive probes and piezo sensors.
+ */
+//#define PROBING_HEATERS_OFF       // Turn heaters off when probing
+#if ENABLED(PROBING_HEATERS_OFF)
+  //#define WAIT_FOR_BED_HEATER     // Wait for bed to heat back up between probes (to improve accuracy)
+  //#define WAIT_FOR_HOTEND         // Wait for hotend to heat back up between probes (to improve accuracy & prevent cold extrude)
+#endif
+#define PROBING_FANS_OFF            // Turn fans off when probing
+//#define PROBING_ESTEPPERS_OFF     // Turn all extruder steppers off when probing
+//#define PROBING_STEPPERS_OFF      // Turn all steppers off (unless needed to hold position) when probing (including extruders)
+#define DELAY_BEFORE_PROBING 200    // (ms) To prevent vibrations from triggering piezo sensors
+
+// Require minimum nozzle and/or bed temperature for probing
+//#define PREHEAT_BEFORE_PROBING
+#if ENABLED(PREHEAT_BEFORE_PROBING)
+  #define PROBING_NOZZLE_TEMP 120   // (°C) Only applies to E0 at this time
+  #define PROBING_BED_TEMP     50
+#endif
+````
+
+MRiscoC already applies some of [these options](https://github.com/mriscoc/Ender3V2S1/blob/1c733afd3d533959f6822341fadfc77dc88a9e72/configurations/Ender3S1-F4/Configuration.h#L1591):
+
+````cpp
+#define PROBING_HEATERS_OFF       // Turn heaters off when probing  // MRiscoC Probe stability
+#if ENABLED(PROBING_HEATERS_OFF)
+  //#define WAIT_FOR_BED_HEATER     // Wait for bed to heat back up between probes (to improve accuracy)
+  //#define WAIT_FOR_HOTEND         // Wait for hotend to heat back up between probes (to improve accuracy & prevent cold extrude)
+#endif
+#define PROBING_FANS_OFF          // Turn fans off when probing  // MRiscoC Turn fans off for avoid vibrations and interference
+//#define PROBING_ESTEPPERS_OFF     // Turn all extruder steppers off when probing
+//#define PROBING_STEPPERS_OFF      // Turn all steppers off (unless needed to hold position) when probing (including extruders)
+#define DELAY_BEFORE_PROBING 200  // (ms) To prevent vibrations from triggering piezo sensors  // MRiscoC Wait for stability
+
+// Require minimum nozzle and/or bed temperature for probing
+//#define PREHEAT_BEFORE_PROBING
+#if ENABLED(PREHEAT_BEFORE_PROBING)
+  #define PROBING_NOZZLE_TEMP 120   // (°C) Only applies to E0 at this time
+  #define PROBING_BED_TEMP     50
+#endif
+```
+
+Do note that the stepper motors are still turned in MRiscoC's configuration. The E stepper in particular sits right next to the probe. Also the wiring for the X axis stepper partially runs along the big wiring loom which contains the CRTouch wiring.
+
+To understand if EMI is the problem, we can do the following experiment:
+
+1. Create mesh with default MRiscoC firmware
+2. Create mesh with modded MRiscoC firmware: `PROBING_ESTEPPERS_OFF`
+3. Create mesh with modded MRiscoC firmware: `PROBING_ESTEPPERS_OFF` and `PROBING_STEPPERS_OFF`
+
+For each of these setups, do the following:
+
+1. dump the mesh for further inspection
+2. print a first layer test pattern and take a picture for further inspection
+
 
 ## Case Studies
 
