@@ -482,6 +482,61 @@ They are experiencing these problems with both the stock Creality board and an S
 
 If disabling the steppers is not enough, we can take inspiration from Stefan's approach and run separate wires. The challenge here is to connect the new wiring to the mainboard. The Z axis switch can be used here; only the Servo pin remains then. Perhaps the [PWM](https://github.com/CrealityOfficial/Ender-3S1/blob/c9efd59a0aca75468191629dfaffffcc701a0922/Marlin/src/pins/stm32f1/pins_CREALITY_S1.h#L231) pin on the expansion interface can be repurposed as [SERVO0_PIN](https://github.com/CrealityOfficial/Ender-3S1/blob/c9efd59a0aca75468191629dfaffffcc701a0922/Marlin/src/pins/stm32f1/pins_CREALITY_S1.h#L65)
 
+###### Testing
+
+I (mhaas) ran three experiments:
+
+* Baseline
+* `PROBING_ESTEPPERS_OFF`
+* `PROBING_ESTEPPERS_OFF` and `PROBING_STEPPERS_OFF`
+
+I used a custom version of MRiscoC's firmware with most of my settings preapplied to avoid user error
+when applying settings manually. See [Github](https://github.com/mhaas/Ender3V2S1/pull/3) for changes. Most changes stem come from importing the S1 F4 UBL config.
+
+For each experiment, I performed the following steps:
+
+* Flash firmware
+* Reset to default, save config, load config
+* Set Z offset with bed at 60C
+* Tram manually at 4 positions over bed leveling screws
+* Set Z offset to 0
+* Run bed level & dump mesh: three times
+* Set Z offset again
+* Print base layer test
+* Babystep Z offset while print is running
+
+In the first builds and experiments, I had also included `M111 S32` and `DEBUG_LEVELING_FEATURE`, but I incorrectly believed this was contributing to some instability. In the end, it turned out that this was caused by Octoprint interfering with the printer. I have not analysed the debug output.
+
+
+####### Baseline
+
+See my `s1-baseline` branch](https://github.com/mhaas/Ender3V2S1/tree/s1-baseline) for the exact settings.
+
+Result:
+
+![image](https://user-images.githubusercontent.com/260872/204148551-f6340b0d-839a-44b2-8838-237fa1e5b0c7.png)
+
+![image](https://user-images.githubusercontent.com/260872/204148565-0c6e9dda-6c2f-4589-9af5-44b9563ab2bf.png)
+
+
+####### `PROBING_ESTEPPERS_OFF`
+
+Changes to baseline - see [Github](https://github.com/mhaas/Ender3V2S1/pull/1).
+
+![image](https://user-images.githubusercontent.com/260872/204148683-ad714ab5-140f-4964-94f3-30b5da8bf3d6.png)
+
+![image](https://user-images.githubusercontent.com/260872/204148691-33d88d8c-f9ec-4d64-8a4e-619855430f62.png)
+
+
+####### `PROBING_ESTEPPERS_OFF` and `PROBING_STEPPERS_OFF`
+
+Changes to `PROBING_ESTEPPERS_OFF` - see [Github](https://github.com/mhaas/Ender3V2S1/pull/2)
+
+![image](https://user-images.githubusercontent.com/260872/204148922-d1184bd4-a8e7-463b-b59f-48cbd4e40f2e.png)
+
+![image](https://user-images.githubusercontent.com/260872/204148936-705a2ec5-c867-47e9-ab99-e60c74747e99.png)
+
+
 ## Case Studies
 
 ### mhaas
